@@ -9,7 +9,7 @@ function mysqlBackupPrompt(string $label, string $default = ''): string
     }
 
     $value = trim($line);
- 
+
     return $value === '' ? $default : $value;
 }
 
@@ -57,7 +57,7 @@ function runMysqlBackup(bool $export): int
         } else {
             // SOURCE keeps stdin attached to the console for the client's password prompt.
             $identifier = '`'.str_replace('`', '``', $database).'`';
-            $command[] = "--execute=CREATE DATABASE IF NOT EXISTS $identifier CHARACTER SET utf8mb4;\nUSE $identifier;\nsource $filename";
+            $command[] = "--execute=CREATE DATABASE IF NOT EXISTS $identifier CHARACTER SET utf8mb4; USE $identifier; source $filename;";
         }
 
         $process = @proc_open($command, [STDIN, STDOUT, STDERR], $pipes, $directory);
