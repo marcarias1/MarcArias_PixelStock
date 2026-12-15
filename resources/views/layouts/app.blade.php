@@ -22,9 +22,12 @@
             {{-- MENÚ DE L'ERP: afegeix-hi un enllaç per cada mòdul que facis --}}
             {{-- Route::has evita que peti si la ruta encara no existeix --}}
             <ul class="navbar-nav me-auto">
-                @if (Route::has('productes.index'))
-                    <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
+                @if (Route::has('producte.index'))
+                    <li class="nav-item"><a class="nav-link" href="{{ route('producte.index') }}">Productes</a></li>
                 @endif
+                @if (Route::has('empleats.index'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('empleats.index') }}">Empleats</a></li>
+                    @endif
             </ul>
 
             {{-- LOGIN / USUARI (igual que el layout de laravel/ui) --}}
